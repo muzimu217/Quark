@@ -1,0 +1,19 @@
+# dependencies
+node_modules/
+
+# dev-only artifacts: captures, raw frames, signing material (may contain cookies)
+tmp/
+dist/
+
+# logs / OS junk / package artifacts
+*.log
+*.tgz
+.DS_Store
+
+# local login state and browser profiles
+.magpie/
+profiles/
+*.cookie
+
+# local session artifacts
+.zcode/

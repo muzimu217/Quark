@@ -1,0 +1,31 @@
+{
+  "name": "opencode-quark-kbot-auth",
+  "version": "0.1.0",
+  "description": "Magpie provider plugin: Quark Kbot models via Quark browser login (Qwen / DeepSeek / GLM / Kimi / MiniMax + Kbot Agent)",
+  "type": "module",
+  "main": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "lib",
+    "README.md",
+    "docs"
+  ],
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "magpie",
+    "quark",
+    "kbot",
+    "qwen",
+    "provider"
+  ],
+  "license": "MIT",
+  "magpie": {
+    "name": "夸克 Kbot",
+    "summary": {
+      "zh": "通过夸克浏览器登录授权，使用 Kbot 中的 Qwen、DeepSeek、GLM、Kimi、MiniMax 模型与 Kbot Agent 任务",
+      "en": "Quark Kbot models (Qwen / DeepSeek / GLM / Kimi / MiniMax) and Kbot Agent via Quark browser login"
+    },
+    "maxConcurrency": 2
+  }
+}
