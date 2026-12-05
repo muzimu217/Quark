@@ -35,10 +35,23 @@ OpenAI 兼容接口的 Agent 使用。
 ## 安装
 
 ```bash
-magpie plugin add "E:\aiwork\插件\github\Quark账号插件"
+magpie plugin add github:xiachang/Quark
+# 本地开发时也可以直接指向仓库目录
+magpie plugin add "/path/to/Quark"
 ```
 
 安装后 provider 名为 `quark`，模型 ID 形如 `quark/qwen3.8-flash`。
+
+Windows 与 macOS 都支持扫码登录（方式 1）。插件会自动探测 Windows 安装路径，以及
+macOS 的 `/Applications` 和 `~/Applications` 中的 Quark / Edge / Chrome。若浏览器装在
+其他位置，可用 `QUARK_PATH` 指定可执行文件，例如：
+
+```bash
+QUARK_PATH=/Applications/Quark.app/Contents/MacOS/Quark
+```
+
+方式 2「复用本机夸克」和方式 3「粘贴 Cookie」目前仅 Windows 可用：macOS 的 Cookie
+由系统钥匙串加密，插件不读取钥匙串，请使用方式 1。
 
 ## 登录
 
@@ -147,7 +160,7 @@ magpie plugin logout quark      # 退出账号
 
 | 现象 | 处理 |
 | --- | --- |
-| 提示找不到夸克 | 安装夸克浏览器，或设置环境变量 `QUARK_PATH=D:\Quark\quark.exe` |
+| 提示找不到夸克 | 安装夸克浏览器；若未装在标准位置，用 `QUARK_PATH` 指向可执行文件（Windows 如 `D:\Quark\quark.exe`，macOS 如 `/Applications/Quark.app/Contents/MacOS/Quark`） |
 | “夸克浏览器正在运行，无法读取登录数据” | 完全退出夸克后重试，或改用「打开夸克浏览器登录」 |
 | 登录过期 / 401 | `magpie plugin logout quark` 后重新登录 |
 | 聊天没有响应 | 确认账号是「打开夸克浏览器登录」添加的（直接模式需要原生登录来签名）；查看 Magpie 日志 |
